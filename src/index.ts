@@ -28,6 +28,13 @@ export interface TypeScriptBuildOptions {
    */
   verbose?: boolean
 
+  /**
+   * Run external code (e.g. for content mappers). Defaults to `false`.
+   *
+   * This is equivalent to running `tsc --build --runExternalCode`.
+   */
+  runExternalCode?: boolean
+
   /** Override the default TypeScript compiler options for the build. */
   overrideCompilerOptions?: OverrideCompilerOptions
 }
@@ -48,6 +55,13 @@ export interface TypeScriptOptions {
    * emitting files. Defaults to `'all'`.
    */
   emitOnly?: 'js' | 'dts' | 'all' | 'none' | boolean
+
+  /**
+   * Run external code (e.g. for content mappers). Defaults to `false`.
+   *
+   * This is equivalent to running `tsc --project ... --runExternalCode`.
+   */
+  runExternalCode?: boolean
 }
 
 /** Options for the {@link tsc} helper. */

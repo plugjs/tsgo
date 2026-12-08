@@ -35,6 +35,7 @@ export class TypeScript implements Plug<Files> {
     // Convert our options
     const deprecationsLevel = diagnosticDeprecationLevel(this._options.reportDeprecations)
     const emitOnly = emitOnlyOption(this._options.emitOnly)
+    const runExternalCode = this._options.runExternalCode
 
     // Create our TypeScript API and report for this plug
     const report = context.log.report('TypeScript Report')
@@ -44,7 +45,7 @@ export class TypeScript implements Plug<Files> {
 
     let api: API | undefined = undefined
     try {
-      api = new API({ cwd: files.directory })
+      api = new API({ cwd: files.directory, runExternalCode })
 
       // If we're not building references, then we just build our files
       const configs = [...files.absolutePaths()].map(findProjectConfig)
@@ -72,7 +73,6 @@ export class TypeScript implements Plug<Files> {
         const externalFiles = new Set<RootedFilePath>()
 
         // Filter out diagnostics that are not relevant for this project
-        const now = Date.now()
         const diagnostics = (
           await Promise.all(
             fullDiagnostics.map(async (diagnostic) => {
@@ -98,7 +98,6 @@ export class TypeScript implements Plug<Files> {
             }),
           )
         ).filter((diagnostic): diagnostic is Diagnostic => !!diagnostic)
-        context.log.warn(`Filtered diagnostics in ${Date.now() - now}ms`)
 
         // When emitting, let's emit the files
         if (emitOnly !== null) {
@@ -154,7 +153,13 @@ export class TypeScriptBuild implements Plug<void> {
 
   async pipe(files: Files, context: Context): Promise<void> {
     // Destructure the build options for easier access
-    const { overrideCompilerOptions = {}, stopBuildOnErrors = false, verbose = true, force = true } = this._options
+    const {
+      overrideCompilerOptions = {},
+      stopBuildOnErrors = false,
+      verbose = true,
+      force = true,
+      runExternalCode = false,
+    } = this._options
 
     // Create our TypeScript API and report for this plug
     const report = context.log.report('TypeScript Build Report')
@@ -162,7 +167,7 @@ export class TypeScriptBuild implements Plug<void> {
     let api: API | undefined = undefined
     let orchestrator: BuildOrchestrator | undefined = undefined
     try {
-      api = new API({ cwd: files.directory })
+      api = new API({ cwd: files.directory, runExternalCode })
       orchestrator = await api.createBuildOrchestrator([...files.absolutePaths()], {
         cwd: files.directory,
         // From our options
