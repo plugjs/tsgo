@@ -1,6 +1,6 @@
 {
   "name": "@plugjs/tsgo",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "TypeScript 7.1 support for PlugJS",
   "keywords": [
     "build",
@@ -55,12 +55,12 @@
     "typescript": "7.1.1-rc"
   },
   "devDependencies": {
-    "@plugjs/cov8": "^0.7.22",
-    "@plugjs/expect5": "^0.7.22",
+    "@plugjs/cov8": "^0.7.24",
+    "@plugjs/expect5": "^0.7.24",
     "@plugjs/oxc": "^0.1.24",
-    "@plugjs/plug": "^0.7.22"
+    "@plugjs/plug": "^0.7.24"
   },
   "peerDependencies": {
-    "@plugjs/plug": "^0.7.22"
+    "@plugjs/plug": "^0.7.24"
   }
 }
